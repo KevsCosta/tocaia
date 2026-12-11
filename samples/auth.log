@@ -1,0 +1,296 @@
+2026-12-10T00:17:00.721895-03:00 srv-web01 CRON[62179]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T00:17:01.236769-03:00 srv-web01 CRON[62179]: pam_unix(cron:session): session closed for user root
+2026-12-10T01:10:36.174514-03:00 srv-web01 sshd[5228]: Invalid user ubuntu from 192.0.2.77 port 56864
+2026-12-10T01:10:38.087256-03:00 srv-web01 sshd[15263]: Failed password for invalid user ubuntu from 192.0.2.77 port 52286 ssh2
+2026-12-10T01:17:00.602349-03:00 srv-web01 CRON[7978]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T01:17:01.718574-03:00 srv-web01 CRON[7978]: pam_unix(cron:session): session closed for user root
+2026-12-10T01:34:44.036377-03:00 srv-web01 sshd[33896]: Invalid user admin from 192.0.2.77 port 41283
+2026-12-10T01:34:46.434955-03:00 srv-web01 sshd[42521]: Failed password for invalid user admin from 192.0.2.77 port 55678 ssh2
+2026-12-10T01:49:44.997084-03:00 srv-web01 sshd[62857]: Invalid user test from 192.0.2.77 port 49489
+2026-12-10T01:49:46.590919-03:00 srv-web01 sshd[52685]: Failed password for invalid user test from 192.0.2.77 port 42359 ssh2
+2026-12-10T02:10:06.052605-03:00 srv-web01 sshd[48369]: Invalid user admin from 198.51.100.23 port 53773
+2026-12-10T02:10:07.506498-03:00 srv-web01 sshd[42925]: Failed password for invalid user admin from 198.51.100.23 port 50413 ssh2
+2026-12-10T02:10:12.611476-03:00 srv-web01 sshd[41545]: Invalid user test from 198.51.100.23 port 47776
+2026-12-10T02:10:13.951858-03:00 srv-web01 sshd[44804]: Failed password for invalid user test from 198.51.100.23 port 47575 ssh2
+2026-12-10T02:10:20.687511-03:00 srv-web01 sshd[41094]: Invalid user oracle from 198.51.100.23 port 50585
+2026-12-10T02:10:21.591838-03:00 srv-web01 sshd[12843]: Failed password for invalid user oracle from 198.51.100.23 port 35284 ssh2
+2026-12-10T02:10:27.236466-03:00 srv-web01 sshd[63827]: Invalid user postgres from 198.51.100.23 port 51251
+2026-12-10T02:10:28.289982-03:00 srv-web01 sshd[31203]: Failed password for invalid user postgres from 198.51.100.23 port 54372 ssh2
+2026-12-10T02:10:37.222097-03:00 srv-web01 sshd[52596]: Failed password for ubuntu from 198.51.100.23 port 49560 ssh2
+2026-12-10T02:10:44.347066-03:00 srv-web01 sshd[8228]: Invalid user guest from 198.51.100.23 port 43416
+2026-12-10T02:10:45.632465-03:00 srv-web01 sshd[46980]: Failed password for invalid user guest from 198.51.100.23 port 57705 ssh2
+2026-12-10T02:10:48.015060-03:00 srv-web01 sshd[57832]: Invalid user user from 198.51.100.23 port 40562
+2026-12-10T02:10:49.908445-03:00 srv-web01 sshd[8623]: Failed password for invalid user user from 198.51.100.23 port 39479 ssh2
+2026-12-10T02:10:57.999670-03:00 srv-web01 sshd[58076]: Invalid user ftp from 198.51.100.23 port 42527
+2026-12-10T02:10:58.235898-03:00 srv-web01 sshd[45236]: Failed password for invalid user ftp from 198.51.100.23 port 50450 ssh2
+2026-12-10T02:11:03.421101-03:00 srv-web01 sshd[3790]: Failed password for git from 198.51.100.23 port 46417 ssh2
+2026-12-10T02:11:09.692010-03:00 srv-web01 sshd[24190]: Failed password for deploy from 198.51.100.23 port 59415 ssh2
+2026-12-10T02:15:16.532601-03:00 srv-web01 sshd[31111]: Invalid user admin from 198.51.100.23 port 44442
+2026-12-10T02:15:17.367718-03:00 srv-web01 sshd[13293]: Failed password for invalid user admin from 198.51.100.23 port 49239 ssh2
+2026-12-10T02:15:23.355517-03:00 srv-web01 sshd[35153]: Invalid user test from 198.51.100.23 port 33064
+2026-12-10T02:15:24.269617-03:00 srv-web01 sshd[55461]: Failed password for invalid user test from 198.51.100.23 port 35595 ssh2
+2026-12-10T02:15:30.163427-03:00 srv-web01 sshd[27717]: Invalid user oracle from 198.51.100.23 port 38974
+2026-12-10T02:15:31.626393-03:00 srv-web01 sshd[62550]: Failed password for invalid user oracle from 198.51.100.23 port 38843 ssh2
+2026-12-10T02:15:37.238147-03:00 srv-web01 sshd[60761]: Invalid user postgres from 198.51.100.23 port 51857
+2026-12-10T02:15:38.650567-03:00 srv-web01 sshd[44074]: Failed password for invalid user postgres from 198.51.100.23 port 39619 ssh2
+2026-12-10T02:15:45.805462-03:00 srv-web01 sshd[1753]: Failed password for ubuntu from 198.51.100.23 port 59940 ssh2
+2026-12-10T02:15:48.186215-03:00 srv-web01 sshd[31233]: Invalid user guest from 198.51.100.23 port 54688
+2026-12-10T02:15:49.434087-03:00 srv-web01 sshd[20121]: Failed password for invalid user guest from 198.51.100.23 port 55297 ssh2
+2026-12-10T02:15:54.184751-03:00 srv-web01 sshd[64161]: Invalid user user from 198.51.100.23 port 41324
+2026-12-10T02:15:55.072738-03:00 srv-web01 sshd[38616]: Failed password for invalid user user from 198.51.100.23 port 59030 ssh2
+2026-12-10T02:15:58.309618-03:00 srv-web01 sshd[39233]: Invalid user ftp from 198.51.100.23 port 50349
+2026-12-10T02:15:59.525412-03:00 srv-web01 sshd[57414]: Failed password for invalid user ftp from 198.51.100.23 port 48543 ssh2
+2026-12-10T02:16:06.180643-03:00 srv-web01 sshd[37505]: Failed password for git from 198.51.100.23 port 42023 ssh2
+2026-12-10T02:16:14.403705-03:00 srv-web01 sshd[22974]: Failed password for deploy from 198.51.100.23 port 47164 ssh2
+2026-12-10T02:17:00.371111-03:00 srv-web01 CRON[58162]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T02:17:01.076007-03:00 srv-web01 CRON[58162]: pam_unix(cron:session): session closed for user root
+2026-12-10T02:20:18.259086-03:00 srv-web01 sshd[49788]: Invalid user admin from 198.51.100.23 port 40795
+2026-12-10T02:20:19.309501-03:00 srv-web01 sshd[33113]: Failed password for invalid user admin from 198.51.100.23 port 50928 ssh2
+2026-12-10T02:20:27.597857-03:00 srv-web01 sshd[54181]: Invalid user test from 198.51.100.23 port 48828
+2026-12-10T02:20:28.504540-03:00 srv-web01 sshd[20841]: Failed password for invalid user test from 198.51.100.23 port 60648 ssh2
+2026-12-10T02:20:35.128240-03:00 srv-web01 sshd[52847]: Invalid user oracle from 198.51.100.23 port 43854
+2026-12-10T02:20:36.632746-03:00 srv-web01 sshd[41525]: Failed password for invalid user oracle from 198.51.100.23 port 52246 ssh2
+2026-12-10T02:20:41.957033-03:00 srv-web01 sshd[35574]: Invalid user postgres from 198.51.100.23 port 47397
+2026-12-10T02:20:42.789914-03:00 srv-web01 sshd[33952]: Failed password for invalid user postgres from 198.51.100.23 port 50958 ssh2
+2026-12-10T02:20:47.727852-03:00 srv-web01 sshd[41007]: Failed password for ubuntu from 198.51.100.23 port 42601 ssh2
+2026-12-10T02:20:53.914076-03:00 srv-web01 sshd[16065]: Invalid user guest from 198.51.100.23 port 39254
+2026-12-10T02:20:54.894619-03:00 srv-web01 sshd[6139]: Failed password for invalid user guest from 198.51.100.23 port 53482 ssh2
+2026-12-10T02:21:01.937249-03:00 srv-web01 sshd[30764]: Invalid user user from 198.51.100.23 port 35705
+2026-12-10T02:21:02.074808-03:00 srv-web01 sshd[1226]: Failed password for invalid user user from 198.51.100.23 port 57468 ssh2
+2026-12-10T02:21:10.517888-03:00 srv-web01 sshd[40314]: Invalid user ftp from 198.51.100.23 port 50344
+2026-12-10T02:21:11.836758-03:00 srv-web01 sshd[54753]: Failed password for invalid user ftp from 198.51.100.23 port 46605 ssh2
+2026-12-10T02:21:15.731699-03:00 srv-web01 sshd[47720]: Failed password for git from 198.51.100.23 port 52315 ssh2
+2026-12-10T02:21:21.268357-03:00 srv-web01 sshd[52234]: Failed password for deploy from 198.51.100.23 port 55557 ssh2
+2026-12-10T03:02:02.399263-03:00 srv-web01 sshd[17275]: Failed password for root from 203.0.113.45 port 34257 ssh2
+2026-12-10T03:02:06.373712-03:00 srv-web01 sshd[1170]: Failed password for root from 203.0.113.45 port 56873 ssh2
+2026-12-10T03:02:10.419841-03:00 srv-web01 sshd[37338]: Failed password for root from 203.0.113.45 port 59487 ssh2
+2026-12-10T03:02:14.867882-03:00 srv-web01 sshd[2346]: Failed password for root from 203.0.113.45 port 35903 ssh2
+2026-12-10T03:02:17.837458-03:00 srv-web01 sshd[19803]: Failed password for root from 203.0.113.45 port 54675 ssh2
+2026-12-10T03:02:20.122091-03:00 srv-web01 sshd[15943]: Failed password for root from 203.0.113.45 port 43890 ssh2
+2026-12-10T03:02:24.930895-03:00 srv-web01 sshd[36928]: Failed password for root from 203.0.113.45 port 42129 ssh2
+2026-12-10T03:02:28.931907-03:00 srv-web01 sshd[23254]: Failed password for root from 203.0.113.45 port 53122 ssh2
+2026-12-10T03:02:30.955125-03:00 srv-web01 sshd[25489]: Failed password for root from 203.0.113.45 port 46213 ssh2
+2026-12-10T03:02:34.040402-03:00 srv-web01 sshd[24955]: Failed password for root from 203.0.113.45 port 34364 ssh2
+2026-12-10T03:02:38.334649-03:00 srv-web01 sshd[8525]: Failed password for root from 203.0.113.45 port 42909 ssh2
+2026-12-10T03:02:41.205054-03:00 srv-web01 sshd[63484]: Failed password for root from 203.0.113.45 port 60586 ssh2
+2026-12-10T03:02:45.006915-03:00 srv-web01 sshd[59854]: Failed password for root from 203.0.113.45 port 45663 ssh2
+2026-12-10T03:02:51.629274-03:00 srv-web01 sshd[6404]: Failed password for root from 203.0.113.45 port 56175 ssh2
+2026-12-10T03:02:55.720769-03:00 srv-web01 sshd[62343]: Failed password for root from 203.0.113.45 port 56538 ssh2
+2026-12-10T03:02:57.978737-03:00 srv-web01 sshd[9884]: Failed password for root from 203.0.113.45 port 45779 ssh2
+2026-12-10T03:03:01.281303-03:00 srv-web01 sshd[48779]: Failed password for root from 203.0.113.45 port 56857 ssh2
+2026-12-10T03:03:07.418593-03:00 srv-web01 sshd[6482]: Failed password for root from 203.0.113.45 port 38551 ssh2
+2026-12-10T03:03:12.919388-03:00 srv-web01 sshd[10430]: Failed password for root from 203.0.113.45 port 49779 ssh2
+2026-12-10T03:03:14.216826-03:00 srv-web01 sshd[2716]: Failed password for root from 203.0.113.45 port 56834 ssh2
+2026-12-10T03:03:17.826101-03:00 srv-web01 sshd[4085]: Failed password for root from 203.0.113.45 port 49275 ssh2
+2026-12-10T03:03:21.657909-03:00 srv-web01 sshd[56795]: Failed password for root from 203.0.113.45 port 52578 ssh2
+2026-12-10T03:03:23.156012-03:00 srv-web01 sshd[30753]: Failed password for root from 203.0.113.45 port 36670 ssh2
+2026-12-10T03:03:27.822059-03:00 srv-web01 sshd[51364]: Failed password for root from 203.0.113.45 port 35103 ssh2
+2026-12-10T03:03:30.621940-03:00 srv-web01 sshd[33070]: Failed password for root from 203.0.113.45 port 36589 ssh2
+2026-12-10T03:03:32.168881-03:00 srv-web01 sshd[25727]: Failed password for root from 203.0.113.45 port 37671 ssh2
+2026-12-10T03:03:34.768872-03:00 srv-web01 sshd[30043]: Failed password for root from 203.0.113.45 port 54045 ssh2
+2026-12-10T03:03:37.754857-03:00 srv-web01 sshd[13059]: Failed password for root from 203.0.113.45 port 60520 ssh2
+2026-12-10T03:03:43.504106-03:00 srv-web01 sshd[2264]: Failed password for root from 203.0.113.45 port 41110 ssh2
+2026-12-10T03:03:47.441454-03:00 srv-web01 sshd[23316]: Failed password for root from 203.0.113.45 port 55067 ssh2
+2026-12-10T03:03:51.106134-03:00 srv-web01 sshd[27174]: Failed password for root from 203.0.113.45 port 55728 ssh2
+2026-12-10T03:03:56.731065-03:00 srv-web01 sshd[45915]: Failed password for root from 203.0.113.45 port 48664 ssh2
+2026-12-10T03:03:59.343686-03:00 srv-web01 sshd[7201]: Failed password for root from 203.0.113.45 port 38037 ssh2
+2026-12-10T03:04:01.699469-03:00 srv-web01 sshd[46927]: Failed password for root from 203.0.113.45 port 34313 ssh2
+2026-12-10T03:04:04.079885-03:00 srv-web01 sshd[51669]: Failed password for root from 203.0.113.45 port 46027 ssh2
+2026-12-10T03:04:08.820384-03:00 srv-web01 sshd[27028]: Failed password for root from 203.0.113.45 port 53791 ssh2
+2026-12-10T03:04:13.191283-03:00 srv-web01 sshd[59736]: Failed password for root from 203.0.113.45 port 37136 ssh2
+2026-12-10T03:04:19.610121-03:00 srv-web01 sshd[26760]: Failed password for root from 203.0.113.45 port 41213 ssh2
+2026-12-10T03:04:23.419214-03:00 srv-web01 sshd[59138]: Failed password for root from 203.0.113.45 port 36203 ssh2
+2026-12-10T03:04:28.002906-03:00 srv-web01 sshd[51664]: Failed password for root from 203.0.113.45 port 45999 ssh2
+2026-12-10T03:04:34.954152-03:00 srv-web01 sshd[5875]: Failed password for root from 203.0.113.45 port 44307 ssh2
+2026-12-10T03:04:36.828603-03:00 srv-web01 sshd[49437]: Failed password for root from 203.0.113.45 port 52121 ssh2
+2026-12-10T03:04:39.059742-03:00 srv-web01 sshd[62574]: Failed password for root from 203.0.113.45 port 48289 ssh2
+2026-12-10T03:04:42.765590-03:00 srv-web01 sshd[35372]: Failed password for root from 203.0.113.45 port 55256 ssh2
+2026-12-10T03:04:46.624683-03:00 srv-web01 sshd[62491]: Failed password for root from 203.0.113.45 port 49888 ssh2
+2026-12-10T03:04:52.332642-03:00 srv-web01 sshd[54445]: Failed password for root from 203.0.113.45 port 36617 ssh2
+2026-12-10T03:04:56.841055-03:00 srv-web01 sshd[29941]: Failed password for root from 203.0.113.45 port 41463 ssh2
+2026-12-10T03:04:59.456899-03:00 srv-web01 sshd[61042]: Failed password for root from 203.0.113.45 port 45250 ssh2
+2026-12-10T03:05:01.636236-03:00 srv-web01 sshd[53587]: Failed password for root from 203.0.113.45 port 51213 ssh2
+2026-12-10T03:05:04.907824-03:00 srv-web01 sshd[62229]: Failed password for root from 203.0.113.45 port 41961 ssh2
+2026-12-10T03:05:08.784808-03:00 srv-web01 sshd[59043]: Failed password for root from 203.0.113.45 port 45487 ssh2
+2026-12-10T03:05:10.414877-03:00 srv-web01 sshd[47852]: Failed password for root from 203.0.113.45 port 51053 ssh2
+2026-12-10T03:05:12.442886-03:00 srv-web01 sshd[43255]: Failed password for root from 203.0.113.45 port 36857 ssh2
+2026-12-10T03:05:17.413804-03:00 srv-web01 sshd[47836]: Failed password for root from 203.0.113.45 port 47425 ssh2
+2026-12-10T03:05:21.859614-03:00 srv-web01 sshd[21553]: Failed password for root from 203.0.113.45 port 56931 ssh2
+2026-12-10T03:05:24.537956-03:00 srv-web01 sshd[19716]: Failed password for root from 203.0.113.45 port 35122 ssh2
+2026-12-10T03:05:26.429135-03:00 srv-web01 sshd[50959]: Failed password for root from 203.0.113.45 port 49894 ssh2
+2026-12-10T03:05:29.430545-03:00 srv-web01 sshd[15251]: Failed password for root from 203.0.113.45 port 40259 ssh2
+2026-12-10T03:05:34.117689-03:00 srv-web01 sshd[64301]: Failed password for root from 203.0.113.45 port 36488 ssh2
+2026-12-10T03:05:38.688416-03:00 srv-web01 sshd[47680]: Failed password for root from 203.0.113.45 port 56452 ssh2
+2026-12-10T03:05:41.650086-03:00 srv-web01 sshd[47290]: Failed password for root from 203.0.113.45 port 36486 ssh2
+2026-12-10T03:05:45.566102-03:00 srv-web01 sshd[15362]: Failed password for root from 203.0.113.45 port 60541 ssh2
+2026-12-10T03:05:51.463050-03:00 srv-web01 sshd[48378]: Failed password for root from 203.0.113.45 port 48812 ssh2
+2026-12-10T03:05:56.084933-03:00 srv-web01 sshd[52123]: Failed password for root from 203.0.113.45 port 52910 ssh2
+2026-12-10T03:05:59.351689-03:00 srv-web01 sshd[46281]: Failed password for root from 203.0.113.45 port 55492 ssh2
+2026-12-10T03:06:05.567361-03:00 srv-web01 sshd[19466]: Failed password for root from 203.0.113.45 port 33590 ssh2
+2026-12-10T03:06:11.981709-03:00 srv-web01 sshd[24332]: Failed password for root from 203.0.113.45 port 54390 ssh2
+2026-12-10T03:06:17.989729-03:00 srv-web01 sshd[64591]: Failed password for root from 203.0.113.45 port 47120 ssh2
+2026-12-10T03:06:23.454779-03:00 srv-web01 sshd[8978]: Failed password for root from 203.0.113.45 port 51418 ssh2
+2026-12-10T03:06:28.000147-03:00 srv-web01 sshd[3069]: Failed password for root from 203.0.113.45 port 49343 ssh2
+2026-12-10T03:06:31.773895-03:00 srv-web01 sshd[42032]: Failed password for root from 203.0.113.45 port 45902 ssh2
+2026-12-10T03:06:36.924724-03:00 srv-web01 sshd[37835]: Failed password for root from 203.0.113.45 port 58695 ssh2
+2026-12-10T03:06:39.226354-03:00 srv-web01 sshd[32174]: Failed password for root from 203.0.113.45 port 41697 ssh2
+2026-12-10T03:06:43.756324-03:00 srv-web01 sshd[8152]: Failed password for root from 203.0.113.45 port 36255 ssh2
+2026-12-10T03:06:48.927889-03:00 srv-web01 sshd[33792]: Failed password for root from 203.0.113.45 port 55749 ssh2
+2026-12-10T03:06:53.205036-03:00 srv-web01 sshd[44091]: Failed password for root from 203.0.113.45 port 56528 ssh2
+2026-12-10T03:06:59.914861-03:00 srv-web01 sshd[62123]: Failed password for root from 203.0.113.45 port 50404 ssh2
+2026-12-10T03:07:03.729126-03:00 srv-web01 sshd[42167]: Failed password for root from 203.0.113.45 port 44810 ssh2
+2026-12-10T03:07:09.963394-03:00 srv-web01 sshd[23032]: Failed password for root from 203.0.113.45 port 46584 ssh2
+2026-12-10T03:07:11.336104-03:00 srv-web01 sshd[19486]: Failed password for root from 203.0.113.45 port 47758 ssh2
+2026-12-10T03:07:15.240242-03:00 srv-web01 sshd[16115]: Failed password for root from 203.0.113.45 port 52830 ssh2
+2026-12-10T03:07:18.241934-03:00 srv-web01 sshd[37327]: Failed password for root from 203.0.113.45 port 49225 ssh2
+2026-12-10T03:07:23.523063-03:00 srv-web01 sshd[62180]: Failed password for root from 203.0.113.45 port 59459 ssh2
+2026-12-10T03:07:26.294012-03:00 srv-web01 sshd[18406]: Failed password for root from 203.0.113.45 port 55184 ssh2
+2026-12-10T03:07:28.476591-03:00 srv-web01 sshd[31989]: Failed password for root from 203.0.113.45 port 46079 ssh2
+2026-12-10T03:07:33.729467-03:00 srv-web01 sshd[55866]: Failed password for root from 203.0.113.45 port 55684 ssh2
+2026-12-10T03:07:37.174692-03:00 srv-web01 sshd[1038]: Failed password for root from 203.0.113.45 port 43932 ssh2
+2026-12-10T03:07:42.101492-03:00 srv-web01 sshd[22148]: Failed password for root from 203.0.113.45 port 41585 ssh2
+2026-12-10T03:07:44.008531-03:00 srv-web01 sshd[17431]: Failed password for root from 203.0.113.45 port 59762 ssh2
+2026-12-10T03:07:48.173763-03:00 srv-web01 sshd[3428]: Failed password for root from 203.0.113.45 port 48121 ssh2
+2026-12-10T03:07:51.740736-03:00 srv-web01 sshd[61342]: Failed password for root from 203.0.113.45 port 33451 ssh2
+2026-12-10T03:07:56.935098-03:00 srv-web01 sshd[44670]: Failed password for root from 203.0.113.45 port 50506 ssh2
+2026-12-10T03:07:59.471718-03:00 srv-web01 sshd[33495]: Failed password for root from 203.0.113.45 port 58694 ssh2
+2026-12-10T03:08:04.710308-03:00 srv-web01 sshd[54798]: Failed password for root from 203.0.113.45 port 58048 ssh2
+2026-12-10T03:08:06.501510-03:00 srv-web01 sshd[4908]: Failed password for root from 203.0.113.45 port 34540 ssh2
+2026-12-10T03:08:10.186552-03:00 srv-web01 sshd[56437]: Failed password for root from 203.0.113.45 port 45870 ssh2
+2026-12-10T03:08:16.561430-03:00 srv-web01 sshd[39399]: Failed password for root from 203.0.113.45 port 48392 ssh2
+2026-12-10T03:08:18.175177-03:00 srv-web01 sshd[15270]: Failed password for root from 203.0.113.45 port 41657 ssh2
+2026-12-10T03:08:22.010652-03:00 srv-web01 sshd[63162]: Failed password for root from 203.0.113.45 port 47186 ssh2
+2026-12-10T03:08:24.304818-03:00 srv-web01 sshd[16115]: Failed password for root from 203.0.113.45 port 55872 ssh2
+2026-12-10T03:08:27.307046-03:00 srv-web01 sshd[14480]: Failed password for deploy from 203.0.113.45 port 38646 ssh2
+2026-12-10T03:08:33.876988-03:00 srv-web01 sshd[4419]: Failed password for deploy from 203.0.113.45 port 56183 ssh2
+2026-12-10T03:08:37.378794-03:00 srv-web01 sshd[58778]: Failed password for deploy from 203.0.113.45 port 57824 ssh2
+2026-12-10T03:08:43.023269-03:00 srv-web01 sshd[49609]: Failed password for deploy from 203.0.113.45 port 40544 ssh2
+2026-12-10T03:08:45.431404-03:00 srv-web01 sshd[50740]: Failed password for deploy from 203.0.113.45 port 40823 ssh2
+2026-12-10T03:08:48.240591-03:00 srv-web01 sshd[49543]: Failed password for deploy from 203.0.113.45 port 36672 ssh2
+2026-12-10T03:08:54.223368-03:00 srv-web01 sshd[60701]: Failed password for deploy from 203.0.113.45 port 50283 ssh2
+2026-12-10T03:08:59.249785-03:00 srv-web01 sshd[26322]: Failed password for deploy from 203.0.113.45 port 36415 ssh2
+2026-12-10T03:09:01.839004-03:00 srv-web01 sshd[38062]: Failed password for deploy from 203.0.113.45 port 58743 ssh2
+2026-12-10T03:09:04.825809-03:00 srv-web01 sshd[54914]: Failed password for deploy from 203.0.113.45 port 36746 ssh2
+2026-12-10T03:09:10.087493-03:00 srv-web01 sshd[57779]: Failed password for deploy from 203.0.113.45 port 33447 ssh2
+2026-12-10T03:09:14.848404-03:00 srv-web01 sshd[41130]: Failed password for deploy from 203.0.113.45 port 40277 ssh2
+2026-12-10T03:09:17.845915-03:00 srv-web01 sshd[10682]: Failed password for deploy from 203.0.113.45 port 60939 ssh2
+2026-12-10T03:09:21.589306-03:00 srv-web01 sshd[30023]: Failed password for deploy from 203.0.113.45 port 44161 ssh2
+2026-12-10T03:09:27.982215-03:00 srv-web01 sshd[59746]: Failed password for deploy from 203.0.113.45 port 59603 ssh2
+2026-12-10T03:09:33.276021-03:00 srv-web01 sshd[17105]: Failed password for deploy from 203.0.113.45 port 50184 ssh2
+2026-12-10T03:09:39.005860-03:00 srv-web01 sshd[44652]: Failed password for deploy from 203.0.113.45 port 50183 ssh2
+2026-12-10T03:09:45.790158-03:00 srv-web01 sshd[49446]: Failed password for deploy from 203.0.113.45 port 32828 ssh2
+2026-12-10T03:09:48.786124-03:00 srv-web01 sshd[24657]: Failed password for deploy from 203.0.113.45 port 45042 ssh2
+2026-12-10T03:09:51.902773-03:00 srv-web01 sshd[20194]: Failed password for deploy from 203.0.113.45 port 49265 ssh2
+2026-12-10T03:09:54.974457-03:00 srv-web01 sshd[38208]: Failed password for deploy from 203.0.113.45 port 35022 ssh2
+2026-12-10T03:09:56.581377-03:00 srv-web01 sshd[38416]: Failed password for deploy from 203.0.113.45 port 55989 ssh2
+2026-12-10T03:10:02.357908-03:00 srv-web01 sshd[16152]: Failed password for deploy from 203.0.113.45 port 44896 ssh2
+2026-12-10T03:10:05.329206-03:00 srv-web01 sshd[50778]: Failed password for deploy from 203.0.113.45 port 47509 ssh2
+2026-12-10T03:10:10.465640-03:00 srv-web01 sshd[43774]: Failed password for deploy from 203.0.113.45 port 57944 ssh2
+2026-12-10T03:10:12.248892-03:00 srv-web01 sshd[28311]: Failed password for deploy from 203.0.113.45 port 33899 ssh2
+2026-12-10T03:10:15.892174-03:00 srv-web01 sshd[7625]: Failed password for deploy from 203.0.113.45 port 56087 ssh2
+2026-12-10T03:10:21.272408-03:00 srv-web01 sshd[34644]: Failed password for deploy from 203.0.113.45 port 54305 ssh2
+2026-12-10T03:10:26.620551-03:00 srv-web01 sshd[7419]: Failed password for deploy from 203.0.113.45 port 46006 ssh2
+2026-12-10T03:10:30.646226-03:00 srv-web01 sshd[53909]: Failed password for deploy from 203.0.113.45 port 54932 ssh2
+2026-12-10T03:10:33.093814-03:00 srv-web01 sshd[11811]: Failed password for deploy from 203.0.113.45 port 40363 ssh2
+2026-12-10T03:10:36.895593-03:00 srv-web01 sshd[52629]: Failed password for deploy from 203.0.113.45 port 41835 ssh2
+2026-12-10T03:10:40.369125-03:00 srv-web01 sshd[26423]: Failed password for deploy from 203.0.113.45 port 49968 ssh2
+2026-12-10T03:10:42.732526-03:00 srv-web01 sshd[50856]: Failed password for deploy from 203.0.113.45 port 55021 ssh2
+2026-12-10T03:10:47.676678-03:00 srv-web01 sshd[44899]: Failed password for deploy from 203.0.113.45 port 42803 ssh2
+2026-12-10T03:10:53.167052-03:00 srv-web01 sshd[27634]: Failed password for deploy from 203.0.113.45 port 33635 ssh2
+2026-12-10T03:10:55.860387-03:00 srv-web01 sshd[5374]: Failed password for deploy from 203.0.113.45 port 44126 ssh2
+2026-12-10T03:11:00.238692-03:00 srv-web01 sshd[30564]: Failed password for deploy from 203.0.113.45 port 36424 ssh2
+2026-12-10T03:11:02.649169-03:00 srv-web01 sshd[17877]: Failed password for deploy from 203.0.113.45 port 47428 ssh2
+2026-12-10T03:11:07.507443-03:00 srv-web01 sshd[19680]: Failed password for deploy from 203.0.113.45 port 60722 ssh2
+2026-12-10T03:11:11.680837-03:00 srv-web01 sshd[28918]: Accepted password for deploy from 203.0.113.45 port 53468 ssh2
+2026-12-10T03:11:12.861766-03:00 srv-web01 sshd[28918]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+2026-12-10T03:12:26.804131-03:00 srv-web01 sudo[9061]:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+2026-12-10T03:13:31.085896-03:00 srv-web01 sudo[19978]:   deploy : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash sysbackup
+2026-12-10T03:13:32.238776-03:00 srv-web01 useradd[59831]: new user: name=sysbackup, UID=1002, GID=1002, home=/home/sysbackup, shell=/bin/bash, from=/dev/pts/1
+2026-12-10T03:14:01.802627-03:00 srv-web01 sudo[26427]:   deploy : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/passwd sysbackup
+2026-12-10T03:17:00.297778-03:00 srv-web01 CRON[47290]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T03:17:01.420569-03:00 srv-web01 CRON[47290]: pam_unix(cron:session): session closed for user root
+2026-12-10T04:17:00.809959-03:00 srv-web01 CRON[43468]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T04:17:01.778534-03:00 srv-web01 CRON[43468]: pam_unix(cron:session): session closed for user root
+2026-12-10T05:17:00.657765-03:00 srv-web01 CRON[28213]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T05:17:01.469273-03:00 srv-web01 CRON[28213]: pam_unix(cron:session): session closed for user root
+2026-12-10T06:17:00.632985-03:00 srv-web01 CRON[8869]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T06:17:01.404714-03:00 srv-web01 CRON[8869]: pam_unix(cron:session): session closed for user root
+2026-12-10T07:17:00.699224-03:00 srv-web01 CRON[17211]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T07:17:01.621219-03:00 srv-web01 CRON[17211]: pam_unix(cron:session): session closed for user root
+2026-12-10T08:17:00.852004-03:00 srv-web01 CRON[14148]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T08:17:01.851957-03:00 srv-web01 CRON[14148]: pam_unix(cron:session): session closed for user root
+2026-12-10T08:18:51.421647-03:00 srv-web01 sshd[31374]: Accepted publickey for ana from 100.64.12.15 port 58303 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T08:18:52.612479-03:00 srv-web01 sshd[31374]: pam_unix(sshd:session): session opened for user ana(uid=1000) by (uid=0)
+2026-12-10T08:19:51.340703-03:00 srv-web01 sudo[25864]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T08:20:21.923129-03:00 srv-web01 sudo[52530]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T08:31:15.255437-03:00 srv-web01 sshd[13027]: Accepted publickey for kevs from 100.64.12.10 port 43797 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T08:31:16.627468-03:00 srv-web01 sshd[13027]: pam_unix(sshd:session): session opened for user kevs(uid=1000) by (uid=0)
+2026-12-10T08:32:15.392721-03:00 srv-web01 sudo[9018]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T08:32:45.992610-03:00 srv-web01 sudo[48341]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T09:10:30.122403-03:00 srv-web01 sshd[54409]: Invalid user test from 192.0.2.91 port 59759
+2026-12-10T09:10:32.935013-03:00 srv-web01 sshd[2772]: Failed password for invalid user test from 192.0.2.91 port 39322 ssh2
+2026-12-10T09:17:00.339791-03:00 srv-web01 CRON[15921]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T09:17:01.773687-03:00 srv-web01 CRON[15921]: pam_unix(cron:session): session closed for user root
+2026-12-10T09:47:27.476833-03:00 srv-web01 sshd[15635]: Invalid user ubuntu from 192.0.2.91 port 56121
+2026-12-10T09:47:29.258323-03:00 srv-web01 sshd[58939]: Failed password for invalid user ubuntu from 192.0.2.91 port 38027 ssh2
+2026-12-10T09:49:04.936644-03:00 srv-web01 sshd[56484]: Invalid user admin from 192.0.2.91 port 38849
+2026-12-10T09:49:06.209935-03:00 srv-web01 sshd[51521]: Failed password for invalid user admin from 192.0.2.91 port 53735 ssh2
+2026-12-10T10:04:12.109124-03:00 srv-web01 sshd[35671]: Failed password for kevs from 100.64.12.10 port 45537 ssh2
+2026-12-10T10:04:18.971057-03:00 srv-web01 sshd[16175]: Failed password for kevs from 100.64.12.10 port 45047 ssh2
+2026-12-10T10:04:26.477714-03:00 srv-web01 sshd[24767]: Accepted password for kevs from 100.64.12.10 port 42514 ssh2
+2026-12-10T10:17:00.714101-03:00 srv-web01 CRON[38239]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T10:17:01.149024-03:00 srv-web01 CRON[38239]: pam_unix(cron:session): session closed for user root
+2026-12-10T11:17:00.246295-03:00 srv-web01 CRON[46665]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T11:17:01.173982-03:00 srv-web01 CRON[46665]: pam_unix(cron:session): session closed for user root
+2026-12-10T12:17:00.818712-03:00 srv-web01 CRON[4327]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T12:17:01.743093-03:00 srv-web01 CRON[4327]: pam_unix(cron:session): session closed for user root
+2026-12-10T13:17:00.394591-03:00 srv-web01 CRON[26376]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T13:17:01.030122-03:00 srv-web01 CRON[26376]: pam_unix(cron:session): session closed for user root
+2026-12-10T13:45:57.520125-03:00 srv-web01 sshd[11504]: Accepted publickey for kevs from 100.64.12.10 port 33205 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T13:45:58.158176-03:00 srv-web01 sshd[11504]: pam_unix(sshd:session): session opened for user kevs(uid=1000) by (uid=0)
+2026-12-10T13:46:57.607839-03:00 srv-web01 sudo[56794]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T13:47:07.236961-03:00 srv-web01 sshd[9823]: Accepted publickey for ana from 100.64.12.15 port 35144 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T13:47:08.602034-03:00 srv-web01 sshd[9823]: pam_unix(sshd:session): session opened for user ana(uid=1000) by (uid=0)
+2026-12-10T13:47:27.111096-03:00 srv-web01 sudo[16619]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T13:48:07.879967-03:00 srv-web01 sudo[7587]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T13:48:37.834060-03:00 srv-web01 sudo[46313]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T14:17:00.105542-03:00 srv-web01 CRON[14252]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T14:17:01.827866-03:00 srv-web01 CRON[14252]: pam_unix(cron:session): session closed for user root
+2026-12-10T15:03:08.274371-03:00 srv-web01 sshd[57178]: Invalid user test from 198.51.100.140 port 37458
+2026-12-10T15:03:10.750308-03:00 srv-web01 sshd[5400]: Failed password for invalid user test from 198.51.100.140 port 45586 ssh2
+2026-12-10T15:17:00.548038-03:00 srv-web01 CRON[18718]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T15:17:01.311823-03:00 srv-web01 CRON[18718]: pam_unix(cron:session): session closed for user root
+2026-12-10T15:52:37.658633-03:00 srv-web01 sshd[24720]: Invalid user test from 198.51.100.140 port 46306
+2026-12-10T15:52:39.027056-03:00 srv-web01 sshd[36095]: Failed password for invalid user test from 198.51.100.140 port 51834 ssh2
+2026-12-10T15:53:28.967893-03:00 srv-web01 sshd[24921]: Invalid user test from 198.51.100.140 port 55165
+2026-12-10T15:53:30.586336-03:00 srv-web01 sshd[50775]: Failed password for invalid user test from 198.51.100.140 port 32859 ssh2
+2026-12-10T16:17:00.604014-03:00 srv-web01 CRON[10989]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T16:17:01.299403-03:00 srv-web01 CRON[10989]: pam_unix(cron:session): session closed for user root
+2026-12-10T17:17:00.789903-03:00 srv-web01 CRON[11699]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T17:17:01.681391-03:00 srv-web01 CRON[11699]: pam_unix(cron:session): session closed for user root
+2026-12-10T18:17:00.326265-03:00 srv-web01 CRON[44719]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T18:17:01.061966-03:00 srv-web01 CRON[44719]: pam_unix(cron:session): session closed for user root
+2026-12-10T19:17:00.416400-03:00 srv-web01 CRON[11919]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T19:17:01.751541-03:00 srv-web01 CRON[11919]: pam_unix(cron:session): session closed for user root
+2026-12-10T19:22:29.493910-03:00 srv-web01 sshd[9625]: Accepted publickey for ana from 100.64.12.15 port 57176 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T19:22:30.775154-03:00 srv-web01 sshd[9625]: pam_unix(sshd:session): session opened for user ana(uid=1000) by (uid=0)
+2026-12-10T19:23:29.575626-03:00 srv-web01 sudo[41995]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T19:23:59.489980-03:00 srv-web01 sudo[22976]:     ana : TTY=pts/0 ; PWD=/home/ana ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T19:40:54.790042-03:00 srv-web01 sshd[42064]: Accepted publickey for kevs from 100.64.12.10 port 60771 ssh2: ED25519 SHA256:xxxxxxxx
+2026-12-10T19:40:55.228717-03:00 srv-web01 sshd[42064]: pam_unix(sshd:session): session opened for user kevs(uid=1000) by (uid=0)
+2026-12-10T19:41:54.484529-03:00 srv-web01 sudo[24528]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+2026-12-10T19:42:24.254852-03:00 srv-web01 sudo[30900]:     kevs : TTY=pts/0 ; PWD=/home/kevs ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-10T20:17:00.907958-03:00 srv-web01 CRON[19843]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T20:17:01.019147-03:00 srv-web01 CRON[19843]: pam_unix(cron:session): session closed for user root
+2026-12-10T21:17:00.313502-03:00 srv-web01 CRON[9202]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T21:17:01.555242-03:00 srv-web01 CRON[9202]: pam_unix(cron:session): session closed for user root
+2026-12-10T21:19:21.852570-03:00 srv-web01 sshd[37266]: Invalid user admin from 203.0.113.201 port 41140
+2026-12-10T21:19:23.168640-03:00 srv-web01 sshd[36117]: Failed password for invalid user admin from 203.0.113.201 port 47002 ssh2
+2026-12-10T21:28:38.674383-03:00 srv-web01 sshd[40632]: Invalid user ubuntu from 203.0.113.201 port 55253
+2026-12-10T21:28:40.458222-03:00 srv-web01 sshd[2496]: Failed password for invalid user ubuntu from 203.0.113.201 port 57296 ssh2
+2026-12-10T21:49:40.245032-03:00 srv-web01 sshd[56976]: Invalid user ubuntu from 203.0.113.201 port 53453
+2026-12-10T21:49:42.149202-03:00 srv-web01 sshd[14167]: Failed password for invalid user ubuntu from 203.0.113.201 port 35839 ssh2
+2026-12-10T22:17:00.198241-03:00 srv-web01 CRON[17430]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T22:17:01.887525-03:00 srv-web01 CRON[17430]: pam_unix(cron:session): session closed for user root
+2026-12-10T23:17:00.472733-03:00 srv-web01 CRON[60614]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-10T23:17:01.745179-03:00 srv-web01 CRON[60614]: pam_unix(cron:session): session closed for user root

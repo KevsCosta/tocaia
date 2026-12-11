@@ -1,0 +1,16 @@
+{
+  "name": "vigia",
+  "version": "1.0.0",
+  "description": "Mini SIEM que roda no navegador: lê auth.log e access.log, detecta ataques e mapeia no MITRE ATT&CK.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "amostras": "node tools/gerar-amostras.mjs",
+    "dev": "npx --yes serve -l 8080 ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
