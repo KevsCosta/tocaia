@@ -261,14 +261,14 @@ function exportJson() {
   });
   const report = {
     gerado_em: new Date().toISOString(),
-    ferramenta: 'Vigia 1.0',
+    ferramenta: 'Tocaia 1.0',
     arquivos: state.files,
     resumo: { linhas: r.lines, nao_reconhecidas: r.unparsed, eventos: r.stats.events, origens: r.stats.ips, por_severidade: r.stats.bySeverity },
     incidentes: r.incidents.map((i) => ({ id: i.id, ip: i.ip, severidade: i.severity, taticas: i.tactics.map((t) => ({ id: t, nome: tacticName(t) })), inicio: iso(i.first), fim: iso(i.last), passos: i.steps.map((a) => a.id) })),
     alertas: r.alerts.map(alert),
   };
   const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `vigia-relatorio-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json` });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `tocaia-relatorio-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

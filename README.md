@@ -1,18 +1,20 @@
-# VIGIA_
+# TOCAIA_
 
-**Mini SIEM que roda no navegador.** Você solta um `auth.log` ou um `access.log`, e a Vigia detecta os ataques, liga os pontos entre eles e mapeia cada passo no [MITRE ATT&CK](https://attack.mitre.org/). Sem servidor, sem upload e sem dependência nenhuma.
+> *ficar de tocaia: ficar escondido, esperando o alvo aparecer.*
 
-[![testes](https://github.com/KevsCosta/vigia/actions/workflows/testes.yml/badge.svg)](https://github.com/KevsCosta/vigia/actions/workflows/testes.yml)
-[![demo](https://img.shields.io/badge/demo-kevscosta.github.io%2Fvigia-2cc5d8?labelColor=05080c)](https://kevscosta.github.io/vigia/?amostra)
+**Mini SIEM que roda no navegador.** Você solta um `auth.log` ou um `access.log`, e a Tocaia detecta os ataques, liga os pontos entre eles e mapeia cada passo no [MITRE ATT&CK](https://attack.mitre.org/). Sem servidor, sem upload e sem dependência nenhuma.
+
+[![testes](https://github.com/KevsCosta/tocaia/actions/workflows/testes.yml/badge.svg)](https://github.com/KevsCosta/tocaia/actions/workflows/testes.yml)
+[![demo](https://img.shields.io/badge/demo-kevscosta.github.io%2Ftocaia-2cc5d8?labelColor=05080c)](https://kevscosta.github.io/tocaia/?amostra)
 ![zero dependências](https://img.shields.io/badge/depend%C3%AAncias-0-2cc5d8?labelColor=05080c)
 
-<img src="docs/painel.png" alt="Painel da Vigia analisando as amostras: 5.468 eventos, 18 alertas, 4 incidentes, linha do tempo colorida pela severidade, incidente INC-001 com a cadeia de táticas e ranking de origens por risco" width="100%">
+<img src="docs/painel.png" alt="Painel da Tocaia analisando as amostras: 5.468 eventos, 18 alertas, 4 incidentes, linha do tempo colorida pela severidade, incidente INC-001 com a cadeia de táticas e ranking de origens por risco" width="100%">
 
-**[Abrir a demo com os logs de amostra →](https://kevscosta.github.io/vigia/?amostra)**
+**[Abrir a demo com os logs de amostra →](https://kevscosta.github.io/tocaia/?amostra)**
 
 ## O que ela faz
 
-Um SIEM de verdade (Splunk, Wazuh, Elastic) junta logs de várias fontes, roda regras de detecção e correlaciona os alertas em incidentes. A Vigia faz esse mesmo ciclo em escala de bolso:
+Um SIEM de verdade (Splunk, Wazuh, Elastic) junta logs de várias fontes, roda regras de detecção e correlaciona os alertas em incidentes. A Tocaia faz esse mesmo ciclo em escala de bolso:
 
 ```
 auth.log ───┐
@@ -25,7 +27,7 @@ access.log ─┘
 3. **Atribuição:** alertas sem IP (como `sudo` e `useradd`) são ligados ao IP do último login daquele usuário.
 4. **Correlação:** alertas do mesmo IP que cobrem 2 ou mais táticas, ou que são críticos, viram um incidente.
 
-Com as amostras, a Vigia reconstrói esta história sozinha:
+Com as amostras, a Tocaia reconstrói esta história sozinha:
 
 | Hora  | O que aconteceu | Técnica |
 | ----- | --------------- | ------- |
@@ -35,7 +37,7 @@ Com as amostras, a Vigia reconstrói esta história sozinha:
 | 03:12 | `deploy` roda `sudo /bin/bash` e vira root | T1548.003 |
 | 03:13 | Cria a conta `sysbackup` para voltar depois | T1136.001 |
 
-Nenhuma dessas linhas, sozinha, diz "incidente". Quem diz é a correlação: os alertas de `sudo` e `useradd` não trazem IP, então a Vigia procura o último login daquele usuário e descobre que ele veio de `203.0.113.45`. Isso junta 7 alertas de dois arquivos diferentes no **INC-001**, que passa por 5 táticas do ATT&CK.
+Nenhuma dessas linhas, sozinha, diz "incidente". Quem diz é a correlação: os alertas de `sudo` e `useradd` não trazem IP, então a Tocaia procura o último login daquele usuário e descobre que ele veio de `203.0.113.45`. Isso junta 7 alertas de dois arquivos diferentes no **INC-001**, que passa por 5 táticas do ATT&CK.
 
 ## Regras
 
@@ -61,14 +63,14 @@ Nenhuma dessas linhas, sozinha, diz "incidente". Quem diz é a correlação: os 
 - **Janela deslizante, não contagem total.** 12 senhas erradas em um minuto é ataque. As mesmas 12 espalhadas em duas horas é gente esquecida. As regras olham o *pico* dentro da janela, e os testes cobrem os dois casos.
 - **Força bruta ≠ spraying.** Testar 10 contas com poucas senhas cada é outra técnica (T1110.003), e misturar as duas gera alerta duplicado. A regra de força bruta exige que uma mesma conta tenha sido martelada.
 - **O status HTTP muda a severidade.** Um `../../etc/passwd` que levou 400 é tentativa. Se levou **200**, o arquivo provavelmente saiu. Mesma regra, severidade diferente.
-- **Decodificação dupla.** Atacantes codificam o payload duas vezes (`%253Cscript`) para passar por filtros ingênuos. A Vigia decodifica até duas vezes antes de aplicar as regras.
+- **Decodificação dupla.** Atacantes codificam o payload duas vezes (`%253Cscript`) para passar por filtros ingênuos. A Tocaia decodifica até duas vezes antes de aplicar as regras.
 - **Log é entrada hostil.** A evidência mostrada na tela contém os próprios payloads (`<img src=x onerror=...>`). Se a interface usasse `innerHTML`, o SIEM sofreria XSS do log que está analisando. Todo dado de log entra na página via `textContent`.
 
 <img src="docs/evidencia.png" alt="Alerta de XSS aberto mostrando as linhas de log originais com os payloads exibidos como texto" width="100%">
 
 ## Formatos aceitos
 
-- **`auth.log` / `secure`:** syslog clássico (`Dec 10 03:14:07`) ou RFC 3339 (`2026-12-10T03:14:07.123-03:00`, padrão do rsyslog nas distros atuais). Lê `sshd`, `sudo` e `useradd`. O syslog clássico não tem ano, então a Vigia assume o ano atual e volta um se a data cair no futuro.
+- **`auth.log` / `secure`:** syslog clássico (`Dec 10 03:14:07`) ou RFC 3339 (`2026-12-10T03:14:07.123-03:00`, padrão do rsyslog nas distros atuais). Lê `sshd`, `sudo` e `useradd`. O syslog clássico não tem ano, então a Tocaia assume o ano atual e volta um se a data cair no futuro.
 - **`access.log`:** formato *combined* do Nginx e do Apache, com aspas escapadas e fuso horário respeitado.
 
 Dá para soltar vários arquivos de uma vez: a correlação funciona entre eles.
@@ -76,7 +78,7 @@ Dá para soltar vários arquivos de uma vez: a correlação funciona entre eles.
 ## Rodando
 
 ```bash
-git clone https://github.com/KevsCosta/vigia.git && cd vigia
+git clone https://github.com/KevsCosta/tocaia.git && cd tocaia
 npm run dev       # serve em http://localhost:8080 (ou qualquer servidor estático)
 npm test          # 25 testes, node:test, sem instalar nada
 npm run amostras  # regenera samples/ (determinístico)
@@ -111,4 +113,4 @@ tools/           gerador das amostras
 
 ---
 
-<sub>Feito por [Keven Costa](https://github.com/KevsCosta). MITRE ATT&CK® é marca registrada da The MITRE Corporation. Fontes Chakra Petch e Share Tech Mono sob a SIL Open Font License.</sub>
+<sub>MITRE ATT&CK® é marca registrada da The MITRE Corporation. Fontes Chakra Petch e Share Tech Mono sob a SIL Open Font License.</sub>
