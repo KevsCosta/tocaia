@@ -1,5 +1,5 @@
 {
-  "name": "tocaia",
+  "name": "trama",
   "version": "1.0.0",
   "description": "Mini SIEM que roda no navegador: lê auth.log e access.log, detecta ataques e mapeia no MITRE ATT&CK.",
   "private": true,

@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tocaia: mini SIEM no navegador</title>
+  <title>Trama: mini SIEM no navegador</title>
   <meta name="description" content="Solte um auth.log ou access.log e veja ataques detectados, correlacionados e mapeados no MITRE ATT&amp;CK. Tudo roda no seu navegador.">
   <meta name="color-scheme" content="dark light">
   <!-- tema antes de pintar: escolha salva, senão o do sistema -->
   <script>
     (function () {
       var t = null;
-      try { t = localStorage.getItem('tocaia-tema'); } catch (e) {}
+      try { t = localStorage.getItem('trama-tema'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%238a9097'%3E%3Crect x='2' y='5' width='28' height='3' rx='1.5'/%3E%3Crect x='2' y='14.5' width='8' height='3' rx='1.5'/%3E%3Crect x='22' y='14.5' width='8' height='3' rx='1.5'/%3E%3Crect x='2' y='24' width='28' height='3' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%232cc5d8'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%237beaf5'/%3E%3Cstop offset='1' stop-color='%231497a9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 3.2 26.6 6.9v8.4c0 6.3-4.3 10.9-10.6 13.5C9.7 26.2 5.4 21.6 5.4 15.3V6.9Z' fill='%2324272b' stroke='url%28%23g%29' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 16.2Q16 5.6 25 16.2Q16 26.8 7 16.2Z' fill='url%28%23g%29'/%3E%3Cellipse cx='16' cy='16.2' rx='1.25' ry='3.7' fill='%2324272b'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tocaia.css">
+  <link rel="stylesheet" href="css/trama.css">
 </head>
 <body>
   <canvas id="campo" aria-hidden="true"></canvas>
@@ -26,8 +26,10 @@
 
   <section id="login" class="login" aria-labelledby="login-titulo" hidden>
     <div class="login-card">
-      <pre class="logo-ascii" aria-hidden="true"></pre>
-      <h1 class="login-nome" id="login-titulo" aria-label="Tocaia">Tocaia</h1>
+      <div class="login-marca">
+        <span class="lm-brasao"><svg class="marca" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg-login" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mg-luz"/><stop offset="1" class="mg-sombra"/></linearGradient></defs><path class="m-escudo" d="M16 3.2 26.6 6.9v8.4c0 6.3-4.3 10.9-10.6 13.5C9.7 26.2 5.4 21.6 5.4 15.3V6.9Z" stroke="url(#mg-login)"/><g class="m-olho"><path class="m-iris" d="M7 16.2Q16 5.6 25 16.2Q16 26.8 7 16.2Z" fill="url(#mg-login)"/><ellipse class="m-pupila" cx="16" cy="16.2" rx="1.25" ry="3.7"/></g></svg></span>
+        <span class="lm-mascara"><h1 class="login-nome" id="login-titulo">Trama</h1></span>
+      </div>
       <p class="login-sub seq" style="--i:0">Mini SIEM no navegador</p>
       <form class="login-form" autocomplete="off" novalidate>
         <label class="campo-rotulo seq" style="--i:1">Usuário
@@ -43,7 +45,7 @@
         </div>
       </form>
       <p class="login-nota seq" style="--i:4">
-        Acesso de demonstração: <code>analista</code> / <code>tocaia</code>. A Tocaia roda só no seu navegador:
+        Acesso de demonstração: <code>analista</code> / <code>trama</code>. A Trama roda só no seu navegador:
         não existe conta, servidor nem upload.
       </p>
     </div>
@@ -51,8 +53,8 @@
 
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="3" rx="1.5" fill="currentColor"/><rect x="2" y="14.5" width="8" height="3" rx="1.5" fill="currentColor"/><rect x="22" y="14.5" width="8" height="3" rx="1.5" fill="currentColor"/><rect x="2" y="24" width="28" height="3" rx="1.5" fill="currentColor"/><circle cx="16" cy="16" r="4" fill="var(--acc)"/></svg>
-      <span class="brand-name">Tocaia</span>
+      <svg class="marca brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg-topo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mg-luz"/><stop offset="1" class="mg-sombra"/></linearGradient></defs><path class="m-escudo" d="M16 3.2 26.6 6.9v8.4c0 6.3-4.3 10.9-10.6 13.5C9.7 26.2 5.4 21.6 5.4 15.3V6.9Z" stroke="url(#mg-topo)"/><g class="m-olho"><path class="m-iris" d="M7 16.2Q16 5.6 25 16.2Q16 26.8 7 16.2Z" fill="url(#mg-topo)"/><ellipse class="m-pupila" cx="16" cy="16.2" rx="1.25" ry="3.7"/></g></svg>
+      <span class="brand-name">Trama</span>
       <span class="brand-sub">mini siem</span>
     </div>
     <div class="topbar-right">
@@ -78,7 +80,7 @@
         <h1>Solte seus logs aqui</h1>
         <p class="lead">
           <code>auth.log</code> (sshd, sudo, useradd) e <code>access.log</code> (Nginx ou Apache, formato combined).
-          Pode soltar os dois juntos: a Tocaia cruza os eventos e monta a cadeia do ataque.
+          Pode soltar os dois juntos: a Trama cruza os eventos e monta a cadeia do ataque.
         </p>
         <div class="drop-actions">
           <button class="btn btn-primary btn-lg" id="btn-pick" type="button">Escolher arquivos</button>
@@ -102,8 +104,8 @@
   </main>
 
   <footer class="foot wrap">
-    <span>Tocaia, fica de tocaia nos seus logs</span>
-    <span><a href="https://github.com/KevsCosta/tocaia">Código-fonte</a> · técnicas: <a href="https://attack.mitre.org/">MITRE ATT&amp;CK®</a></span>
+    <span>Trama: os fios soltos dos seus logs, ligados</span>
+    <span><a href="https://github.com/KevsCosta/trama">Código-fonte</a> · técnicas: <a href="https://attack.mitre.org/">MITRE ATT&amp;CK®</a></span>
   </footer>
 
   <div class="dropping" id="dropping" aria-hidden="true"><p>Solte para analisar</p></div>

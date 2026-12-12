@@ -4,7 +4,7 @@ import { analyze } from './engine.js';
 import { RULES, SEVERITIES, SEVERITY_LABEL } from './rules.js';
 import { TACTICS, TECHNIQUES, techniqueUrl } from './mitre.js';
 import { criarCampo } from './campo.js';
-import { abrirLogin, logado, sair } from './login.js';
+import { abrirLogin, logado, piscar, sair } from './login.js';
 
 const $ = (sel) => document.querySelector(sel);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -92,6 +92,7 @@ function run(text, names) {
     }
     setStatus('ao vivo', `${fmtN(result.stats.events)} eventos · ${result.alerts.length} alertas · ${result.stats.ms < 1 ? "<1" : result.stats.ms.toFixed(0)} ms`);
     campo?.onda();
+    piscar(document.querySelector('.brand .marca'));
     render();
   }, 30);
 }
@@ -301,14 +302,14 @@ function exportJson() {
   });
   const report = {
     gerado_em: new Date().toISOString(),
-    ferramenta: 'Tocaia 1.0',
+    ferramenta: 'Trama 1.0',
     arquivos: state.files,
     resumo: { linhas: r.lines, nao_reconhecidas: r.unparsed, eventos: r.stats.events, origens: r.stats.ips, por_severidade: r.stats.bySeverity },
     incidentes: r.incidents.map((i) => ({ id: i.id, ip: i.ip, severidade: i.severity, taticas: i.tactics.map((t) => ({ id: t, nome: tacticName(t) })), inicio: iso(i.first), fim: iso(i.last), passos: i.steps.map((a) => a.id) })),
     alertas: r.alerts.map(alert),
   };
   const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `tocaia-relatorio-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json` });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `trama-relatorio-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -342,7 +343,7 @@ function trocarTema() {
   const novo = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   const aplicar = () => {
     document.documentElement.dataset.theme = novo;
-    try { localStorage.setItem('tocaia-tema', novo); } catch { /* modo privado: só não lembra */ }
+    try { localStorage.setItem('trama-tema', novo); } catch { /* modo privado: só não lembra */ }
     pintarBotaoTema();
     campo?.tema();
   };

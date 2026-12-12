@@ -1,4 +1,4 @@
-// Recorte do MITRE ATT&CK (Enterprise) usado pelas regras da Tocaia.
+// Recorte do MITRE ATT&CK (Enterprise) usado pelas regras da Trama.
 // https://attack.mitre.org/
 
 export const TACTICS = [
