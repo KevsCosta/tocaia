@@ -2,7 +2,9 @@
 // Nada daqui usa innerHTML com dado de log: todo texto entra via textContent.
 import { analyze } from './engine.js';
 import { RULES, SEVERITIES, SEVERITY_LABEL } from './rules.js';
-import { TACTICS, TECHNIQUES, tacticOf, techniqueUrl } from './mitre.js';
+import { TACTICS, TECHNIQUES, techniqueUrl } from './mitre.js';
+import { criarCampo } from './campo.js';
+import { abrirLogin, logado, sair } from './login.js';
 
 const $ = (sel) => document.querySelector(sel);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -36,28 +38,32 @@ const fmtTime = (ts) => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digi
 const fmtShort = (ts) => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const fmtDate = (ts) => new Date(ts).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const tacticName = (id) => TACTICS.find((t) => t.id === id)?.pt ?? id;
-const sevTag = (sev) => h('span', { class: `tag sev-${sev}` }, SEVERITY_LABEL[sev]);
+const sevNome = (sev) => SEVERITY_LABEL[sev].charAt(0) + SEVERITY_LABEL[sev].slice(1).toLowerCase();
+const sevTag = (sev) => h('span', { class: `tag sev-${sev}` }, sevNome(sev));
 
 const state = { result: null, filter: 'all', query: '', files: [] };
+let campo = null;
 
 // ------------------------------------------------------------------ status
-function setStatus(text, mode = '') {
+function setStatus(rotulo, texto, mode = '') {
   const el = $('#status');
-  el.className = `status ${mode}`;
-  el.replaceChildren(h('span', { class: 'dot' }), text);
+  el.className = `pill status ${mode}`;
+  el.replaceChildren(h('span', { class: 'ping' }), h('b', {}, rotulo), h('span', { class: 'txt' }, texto));
+  document.body.classList.toggle('ocupado', mode === 'ocupado');
+  campo?.intensidade(mode === 'ocupado');
 }
 
 // ------------------------------------------------------------------ entrada
 async function readFiles(fileList) {
   const files = [...fileList];
   if (!files.length) return;
-  setStatus(`LENDO ${files.length} ARQUIVO(S)…`, 'busy');
+  setStatus('lendo', `${files.length} arquivo(s)`, 'ocupado');
   const texts = await Promise.all(files.map((f) => f.text()));
   run(texts.join('\n'), files.map((f) => f.name));
 }
 
 async function loadSample() {
-  setStatus('BAIXANDO AMOSTRA…', 'busy');
+  setStatus('baixando', 'amostra de logs', 'ocupado');
   try {
     const texts = await Promise.all(['samples/auth.log', 'samples/access.log'].map(async (p) => {
       const r = await fetch(p);
@@ -66,13 +72,13 @@ async function loadSample() {
     }));
     run(texts.join('\n'), ['auth.log (amostra)', 'access.log (amostra)']);
   } catch (err) {
-    setStatus('NÃO CONSEGUI BAIXAR A AMOSTRA. ABRA PELO SERVIDOR (npm run dev).', 'error');
+    setStatus('erro', 'não consegui baixar a amostra; abra pelo servidor (npm run dev)', 'erro');
     console.error(err);
   }
 }
 
 function run(text, names) {
-  setStatus('ANALISANDO…', 'busy');
+  setStatus('analisando', 'aplicando as regras', 'ocupado');
   // setTimeout (e não rAF) para pintar o status antes e funcionar também em aba de fundo
   setTimeout(() => {
     const result = analyze(text);
@@ -81,12 +87,39 @@ function run(text, names) {
     state.filter = 'all';
     state.query = '';
     if (!result.events.length) {
-      setStatus(`NENHUMA LINHA RECONHECIDA EM ${fmtN(result.lines)} LINHAS. FORMATO SUPORTADO: AUTH.LOG E ACCESS.LOG (COMBINED).`, 'error');
+      setStatus('erro', `nenhuma linha reconhecida em ${fmtN(result.lines)}; formatos: auth.log e access.log (combined)`, 'erro');
       return;
     }
-    setStatus(`${fmtN(result.stats.events)} EVENTOS · ${result.alerts.length} ALERTAS · ${result.stats.ms.toFixed(0)} MS`);
+    setStatus('ao vivo', `${fmtN(result.stats.events)} eventos · ${result.alerts.length} alertas · ${result.stats.ms < 1 ? "<1" : result.stats.ms.toFixed(0)} ms`);
+    campo?.onda();
     render();
   }, 30);
+}
+
+// ------------------------------------------------------------------ peças
+/** Caixa de seção: ponto aceso, título e uma dica à direita. */
+function caixa(id, titulo, dica, conteudo, { classe = '', perigo = false } = {}) {
+  return h('section', { class: `caixa ${classe}`, 'aria-labelledby': id },
+    h('div', { class: 'caixa-topo' },
+      h('h2', { class: 'caixa-titulo', id }, h('span', { class: `led${perigo ? ' perigo' : ''}` }), titulo),
+      dica && h('span', { class: 'dica' }, dica)),
+    conteudo);
+}
+
+/** Número que sobe contando até o valor (ease-out), sem depender de rAF. */
+function contar(el, valor, atraso = 0) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || valor < 2) { el.textContent = fmtN(valor); return; }
+  const dur = 750;
+  el.textContent = '0';
+  setTimeout(() => {
+    const t0 = performance.now();
+    const passo = () => {
+      const p = Math.min(1, (performance.now() - t0) / dur);
+      el.textContent = fmtN(Math.round(valor * (1 - (1 - p) ** 3)));
+      if (p < 1) setTimeout(passo, 16);
+    };
+    passo();
+  }, atraso);
 }
 
 // ------------------------------------------------------------------ resultados
@@ -111,40 +144,49 @@ function render() {
 function kpis(r) {
   const st = r.stats;
   const total = r.alerts.length || 1;
-  const kpi = (label, value, sub, extra) => h('div', { class: 'panel kpi' }, h('p', { class: 'kpi-label' }, label), h('p', { class: 'kpi-value' }, value), sub && h('p', { class: 'kpi-sub' }, sub), extra);
-  const bar = h('div', { class: 'sevbar', role: 'img', 'aria-label': SEVERITIES.map((sv) => `${st.bySeverity[sv]} ${SEVERITY_LABEL[sv]}`).join(', ') },
-    SEVERITIES.filter((sv) => st.bySeverity[sv]).map((sv) => h('span', { style: `flex:${st.bySeverity[sv] / total};background:var(--${sv})`, title: `${st.bySeverity[sv]} ${SEVERITY_LABEL[sv]}` })));
   const crit = st.bySeverity.critical;
-  return h('section', { class: 'kpis', 'aria-label': 'Resumo' },
-    kpi('EVENTOS', fmtN(st.events), `${fmtN(st.auth)} AUTH · ${fmtN(st.web)} WEB`),
-    kpi('ALERTAS', fmtN(r.alerts.length), crit ? `${crit} CRÍTICO(S)` : 'NENHUM CRÍTICO', bar),
-    kpi('INCIDENTES', fmtN(r.incidents.length), r.incidents.length ? 'CADEIAS CORRELACIONADAS' : 'NENHUMA CADEIA'),
-    kpi('ORIGENS', fmtN(st.ips), `${r.topIps.length} COM ALERTA`),
-    kpi('PERÍODO', `${fmtShort(st.first)}–${fmtShort(st.last)}`, fmtDate(st.first) === fmtDate(st.last) ? fmtDate(st.first) : `${fmtDate(st.first)} → ${fmtDate(st.last)}`),
+  const kpi = (label, valor, sub, { extra, perigo, texto } = {}, i = 0) => {
+    const v = h('p', { class: `kpi-value${perigo ? ' perigo' : ''}` }, texto ?? '0');
+    if (texto == null) contar(v, valor, 120 + i * 70);
+    return h('div', { class: 'kpi' }, h('p', { class: 'kpi-label' }, label), v, sub && h('p', { class: 'kpi-sub' }, sub), extra);
+  };
+  const bar = h('div', { class: 'sevbar', role: 'img', 'aria-label': SEVERITIES.map((sv) => `${st.bySeverity[sv]} ${sevNome(sv)}`).join(', ') },
+    SEVERITIES.filter((sv) => st.bySeverity[sv]).map((sv, i) => h('span', { class: `sev-${sv}`, style: `flex:${st.bySeverity[sv] / total};background:var(--sev);--i:${i}`, title: `${st.bySeverity[sv]} ${sevNome(sv)}` })));
+  const mesmoDia = fmtDate(st.first) === fmtDate(st.last);
+  return h('section', { class: 'caixa kpis', 'aria-label': 'Resumo' },
+    kpi('Eventos', st.events, `${fmtN(st.auth)} auth · ${fmtN(st.web)} web`, {}, 0),
+    kpi('Alertas', r.alerts.length, crit ? `${crit} crítico${crit > 1 ? 's' : ''}` : 'nenhum crítico', { extra: bar }, 1),
+    kpi('Incidentes', r.incidents.length, r.incidents.length ? 'cadeias correlacionadas' : 'nenhuma cadeia', { perigo: r.incidents.some((i) => i.severity === 'critical') }, 2),
+    kpi('Origens', st.ips, `${r.topIps.length} com alerta`, {}, 3),
+    kpi('Período', 0, mesmoDia ? fmtDate(st.first) : `${fmtDate(st.first)} → ${fmtDate(st.last)}`, { texto: `${fmtShort(st.first)}–${fmtShort(st.last)}` }, 4),
   );
 }
 
 function timelinePanel(r) {
   const { buckets, bucketMs } = r.timeline;
-  const W = 1200, H = 130, top = 10, bottom = 2, left = 4;
+  const W = 1200, H = 140, top = 6, bottom = 1;
   const max = Math.max(...buckets.map((b) => b.events), 1);
-  const bw = (W - left) / buckets.length;
+  const bw = W / buckets.length;
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Eventos ao longo do tempo, em blocos de ${bucketMs / 60000} minutos` });
-  svg.append(s('line', { x1: 0, y1: H - bottom, x2: W, y2: H - bottom, stroke: 'var(--border)' }));
+  svg.append(s('line', { x1: 0, y1: H - bottom, x2: W, y2: H - bottom, stroke: 'var(--linha-forte)' }));
   buckets.forEach((b, i) => {
-    const x = left + i * bw;
-    const hgt = (b.events / max) * (H - top - bottom);
+    if (!b.events) return;
+    const hgt = Math.max((b.events / max) * (H - top - bottom), 2);
     const g = s('g');
     g.append(s('title', {}, `${fmtShort(b.ts)} · ${fmtN(b.events)} eventos${b.alerts ? ` · ${b.alerts} em alertas` : ''}`));
-    g.append(s('rect', { x: x + 1, y: H - bottom - hgt, width: Math.max(bw - 2, 1), height: Math.max(hgt, b.events ? 1 : 0), fill: b.worst ? `var(--${b.worst})` : 'var(--border-hi)', opacity: b.worst ? 0.9 : 0.8 }));
+    g.append(s('rect', {
+      class: 'barra', x: i * bw + bw * 0.14, y: H - bottom - hgt, width: Math.max(bw * 0.72, 1), height: hgt, rx: Math.min(3, bw * 0.3),
+      fill: b.worst ? `var(--${b.worst})` : 'var(--linha-forte)', style: `animation-delay:${180 + i * 9}ms`,
+    }));
     svg.append(g);
   });
   const ticks = 6;
   const axis = h('div', { class: 'axis-row', 'aria-hidden': 'true' },
     Array.from({ length: ticks + 1 }, (_, i) => buckets[Math.round((i / ticks) * (buckets.length - 1))]).map((b) => h('span', {}, b ? fmtShort(b.ts) : '')));
-  return h('section', { class: 'panel timeline brackets', 'aria-labelledby': 'tl-title' },
-    h('h2', { class: 'panel-title', id: 'tl-title' }, 'LINHA DO TEMPO', h('small', {}, `BLOCOS DE ${bucketMs / 60000} MIN · COR = PIOR ALERTA NO BLOCO`)),
-    svg, axis);
+  const presentes = SEVERITIES.filter((sv) => buckets.some((b) => b.worst === sv));
+  const legenda = h('div', { class: 'legenda', 'aria-hidden': 'true' },
+    h('span', {}, h('i'), 'sem alerta'), presentes.map((sv) => h('span', { class: `sev-${sv}` }, h('i'), sevNome(sv))));
+  return caixa('tl-title', 'Linha do tempo', `blocos de ${bucketMs / 60000} min · cor = pior alerta no bloco`, [svg, axis, h('div', { style: 'margin-top:14px' }, legenda)], { classe: 'timeline' });
 }
 
 function incidentsPanel(r) {
@@ -155,31 +197,29 @@ function incidentsPanel(r) {
         h('span', { class: 'incident-id' }, inc.id),
         h('button', { class: 'ip-btn incident-ip', type: 'button', onclick: () => focusIp(inc.ip), title: 'Filtrar alertas deste IP' }, inc.ip),
         h('time', { class: 'incident-time' }, `${fmtTime(inc.first)} → ${fmtTime(inc.last)}`)),
-      h('div', { class: 'chain', 'aria-label': `Táticas: ${inc.tactics.map(tacticName).join(', ')}` },
+      h('div', { class: 'chain', role: 'img', 'aria-label': `Táticas: ${inc.tactics.map(tacticName).join(', ')}` },
+        TACTICS.map((t, i) => h('span', { class: inc.tactics.includes(t.id) ? 'hit' : '', style: `--i:${i}` }))),
+      h('div', { class: 'chain-nomes', 'aria-hidden': 'true' },
         TACTICS.map((t) => h('span', { class: inc.tactics.includes(t.id) ? 'hit' : '' }, t.pt))),
       h('ol', { class: 'steps' }, inc.steps.map((a) => h('li', {},
         h('time', {}, fmtShort(a.first)),
-        h('span', { class: `sev-${a.severity}` }, a.rule.title),
+        h('span', { class: `s-title sev-${a.severity}` }, a.rule.title),
         h('span', { class: 's-detail' }, a.attributedVia ? `${a.details} (via ${a.attributedVia})` : a.details)))),
     )))
-    : h('p', { class: 'none' }, 'NENHUMA CADEIA DE ATAQUE. ALERTAS ISOLADOS ESTÃO ABAIXO.');
-  return h('section', { class: 'panel brackets', 'aria-labelledby': 'inc-title' },
-    h('h2', { class: 'panel-title', id: 'inc-title' }, 'INCIDENTES', h('small', {}, 'ALERTAS DO MESMO IP EM 2+ TÁTICAS, OU CRÍTICOS')),
-    body);
+    : h('p', { class: 'none' }, 'Nenhuma cadeia de ataque. Os alertas isolados estão abaixo.');
+  return caixa('inc-title', 'Incidentes', 'alertas do mesmo IP em 2+ táticas, ou críticos', body, { perigo: r.incidents.length > 0 });
 }
 
 function alertsPanel(r) {
   const list = h('div', { class: 'alerts', id: 'alert-list' });
   const counts = Object.fromEntries(SEVERITIES.map((sv) => [sv, r.alerts.filter((a) => a.severity === sv).length]));
-  const chips = [['all', `TODOS ${r.alerts.length}`], ...SEVERITIES.filter((sv) => counts[sv]).map((sv) => [sv, `${SEVERITY_LABEL[sv]} ${counts[sv]}`])];
+  const chips = [['all', 'Todos', r.alerts.length], ...SEVERITIES.filter((sv) => counts[sv]).map((sv) => [sv, sevNome(sv), counts[sv]])];
   const filters = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filtrar por severidade' },
-    chips.map(([key, label]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.filter === key), 'data-f': key, onclick: () => { state.filter = key; syncAlerts(); } }, label)),
-    h('input', { class: 'search', id: 'search', type: 'search', placeholder: 'IP, USUÁRIO, REGRA…', 'aria-label': 'Buscar nos alertas', value: state.query, oninput: (e) => { state.query = e.target.value; syncAlerts(); } }));
-  const panel = h('section', { class: 'panel', 'aria-labelledby': 'al-title' },
-    h('h2', { class: 'panel-title', id: 'al-title' }, 'ALERTAS', h('small', {}, 'CLIQUE PARA VER A EVIDÊNCIA')),
-    filters, list);
+    chips.map(([key, label, n]) => h('button', { class: `chip${key === 'all' ? '' : ` sev-${key}`}`, type: 'button', 'aria-pressed': String(state.filter === key), 'data-f': key, onclick: () => { state.filter = key; syncAlerts(true); } },
+      key !== 'all' && h('i'), label, h('b', {}, n))),
+    h('input', { class: 'search', id: 'search', type: 'search', placeholder: 'IP, usuário, regra…', 'aria-label': 'Buscar nos alertas', value: state.query, oninput: (e) => { state.query = e.target.value; syncAlerts(); } }));
   queueMicrotask(syncAlerts);
-  return panel;
+  return caixa('al-title', 'Alertas', 'clique para ver a evidência', [filters, list]);
 }
 
 function alertItem(a) {
@@ -193,20 +233,22 @@ function alertItem(a) {
       h('span', { class: 'a-meta' }, meta)),
     h('div', { class: 'alert-body' },
       h('p', {}, a.details),
-      a.attributedVia && h('p', { class: 'mono more' }, `ATRIBUÍDO: ${a.attributedVia}`),
+      a.attributedVia && h('p', { class: 'more' }, `Atribuído: ${a.attributedVia}`),
       h('div', { class: 'mitre-links' }, a.rule.mitre.map((t) => h('a', { href: techniqueUrl(t), target: '_blank', rel: 'noopener', title: TECHNIQUES[t].name }, `${t} · ${TECHNIQUES[t].name}`))),
       h('pre', { class: 'evidence', tabindex: '0', 'aria-label': 'Linhas de log que geraram o alerta' }, evidence),
-      a.events.length > a.evidence.length && h('p', { class: 'more' }, `+ ${fmtN(a.events.length - a.evidence.length)} LINHAS NO EXPORT`)));
+      a.events.length > a.evidence.length && h('p', { class: 'more' }, `+ ${fmtN(a.events.length - a.evidence.length)} linhas no export`)));
 }
 
-function syncAlerts() {
+function syncAlerts(animar = false) {
   const r = state.result;
   const list = $('#alert-list');
   if (!r || !list) return;
   const q = state.query.trim().toLowerCase();
   const shown = r.alerts.filter((a) => (state.filter === 'all' || a.severity === state.filter)
     && (!q || [a.subject, a.ip, a.user, a.rule.title, a.rule.id, ...a.rule.mitre].some((v) => v?.toLowerCase().includes(q))));
-  list.replaceChildren(...(shown.length ? shown.map(alertItem) : [h('p', { class: 'none' }, 'NENHUM ALERTA COM ESSE FILTRO.')]));
+  list.classList.remove('troca');
+  if (animar === true) { void list.offsetWidth; list.classList.add('troca'); }
+  list.replaceChildren(...(shown.length ? shown.map(alertItem) : [h('p', { class: 'none' }, 'Nenhum alerta com esse filtro.')]));
   document.querySelectorAll('.chip[data-f]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === state.filter)));
   const search = $('#search');
   if (search && search.value !== state.query) search.value = state.query;
@@ -215,29 +257,27 @@ function syncAlerts() {
 function focusIp(ip) {
   state.filter = 'all';
   state.query = ip;
-  syncAlerts();
+  syncAlerts(true);
   $('#al-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function originsPanel(r) {
-  const rows = r.topIps.slice(0, 12).map((o) => {
+  const rows = r.topIps.slice(0, 12).map((o, i) => {
     const sev = o.score >= 60 ? 'critical' : o.score >= 30 ? 'high' : o.score >= 10 ? 'medium' : 'low';
     return h('tr', {},
-      h('td', {}, h('button', { class: 'ip-btn', type: 'button', onclick: () => focusIp(o.ip) }, o.ip)),
+      h('td', {}, h('button', { class: 'ip-btn', type: 'button', onclick: () => focusIp(o.ip), title: 'Filtrar alertas deste IP' }, o.ip)),
       h('td', { class: 'num' }, fmtN(o.events)),
       h('td', { class: 'num' }, o.alerts),
-      h('td', { class: 'num' }, h('span', { class: `score sev-${sev}` }, h('i', {}, h('b', { style: `width:${o.score}%` })), o.score)));
+      h('td', { class: 'num' }, h('span', { class: `score sev-${sev}` }, h('i', {}, h('b', { style: `width:${o.score}%;--i:${i}` })), o.score)));
   });
-  return h('section', { class: 'panel', 'aria-labelledby': 'or-title' },
-    h('h2', { class: 'panel-title', id: 'or-title' }, 'ORIGENS', h('small', {}, 'RISCO 0–100')),
+  return caixa('or-title', 'Origens', 'risco de 0 a 100',
     rows.length
-      ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'IP'), h('th', { class: 'num' }, 'EVENTOS'), h('th', { class: 'num' }, 'ALERTAS'), h('th', { class: 'num' }, 'RISCO'))), h('tbody', {}, rows))
-      : h('p', { class: 'none' }, 'NENHUMA ORIGEM COM ALERTA.'));
+      ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'IP'), h('th', { class: 'num' }, 'Eventos'), h('th', { class: 'num' }, 'Alertas'), h('th', { class: 'num' }, 'Risco'))), h('tbody', {}, rows))
+      : h('p', { class: 'none' }, 'Nenhuma origem com alerta.'));
 }
 
 function matrixPanel(r) {
-  return h('section', { class: 'panel', 'aria-labelledby': 'mx-title' },
-    h('h2', { class: 'panel-title', id: 'mx-title' }, 'MITRE ATT&CK', h('small', {}, `${Object.keys(r.techniques).length} DE ${Object.keys(TECHNIQUES).length} TÉCNICAS`)),
+  return caixa('mx-title', 'MITRE ATT&CK', `${Object.keys(r.techniques).length} de ${Object.keys(TECHNIQUES).length} técnicas`,
     h('div', { class: 'matrix' }, TACTICS.map((t) => {
       const techs = Object.entries(TECHNIQUES).filter(([, v]) => v.tactic === t.id);
       const hit = techs.some(([id]) => r.techniques[id]);
@@ -281,15 +321,48 @@ function reset() {
   $('#btn-export').disabled = true;
   $('#btn-reset').disabled = true;
   $('#file-input').value = '';
-  setStatus('MOTOR PRONTO');
+  setStatus('pronto', 'motor carregado');
+}
+
+// ------------------------------------------------------------------ tema
+const ICONES = {
+  // no escuro mostra o sol (vai para o claro); no claro, a lua
+  dark: [['circle', { cx: 12, cy: 12, r: 4 }], ['path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }]],
+  light: [['path', { d: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z' }]],
+};
+
+function pintarBotaoTema() {
+  const tema = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const svg = s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'aria-hidden': 'true' });
+  ICONES[tema].forEach(([tag, attrs]) => svg.append(s(tag, attrs)));
+  $('#btn-tema').replaceChildren(svg);
+}
+
+function trocarTema() {
+  const novo = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  const aplicar = () => {
+    document.documentElement.dataset.theme = novo;
+    try { localStorage.setItem('tocaia-tema', novo); } catch { /* modo privado: só não lembra */ }
+    pintarBotaoTema();
+    campo?.tema();
+  };
+  // View Transitions: a tela antiga se dissolve na nova, quando o navegador suporta
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(aplicar);
+  else aplicar();
 }
 
 // ------------------------------------------------------------------ início
 function init() {
   $('#rule-list').replaceChildren(...RULES.map((r) => h('li', {},
     h('strong', {}, r.title),
-    h('span', { class: `tag sev-${r.severity}`, style: 'padding:3px 8px' }, r.mitre.join(' · ')),
-    h('p', {}, r.description))));
+    sevTag(r.severity),
+    h('p', {}, r.description),
+    h('span', { class: 'ids' }, r.mitre.join(' · ')))));
+  $('#rules-count').textContent = `${RULES.length} regras · ${Object.keys(TECHNIQUES).length} técnicas`;
+
+  campo = criarCampo($('#campo'));
+  pintarBotaoTema();
+  $('#btn-tema').addEventListener('click', trocarTema);
 
   $('#file-input').addEventListener('change', (e) => readFiles(e.target.files));
   $('#btn-pick').addEventListener('click', () => $('#file-input').click());
@@ -309,7 +382,15 @@ function init() {
     readFiles(e.dataTransfer.files);
   });
 
-  if (new URLSearchParams(location.search).has('amostra')) loadSample();
+  const comAmostra = new URLSearchParams(location.search).has('amostra');
+  const aoEntrar = () => { if (comAmostra && !state.result) loadSample(); };
+  $('#btn-sair').addEventListener('click', () => {
+    sair();
+    reset();
+    abrirLogin({ tela: $('#login'), campo, aoEntrar });
+  });
+  if (logado()) aoEntrar();
+  else abrirLogin({ tela: $('#login'), campo, aoEntrar });
 }
 
 init();

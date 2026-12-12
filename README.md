@@ -1,12 +1,12 @@
-# TOCAIA_
+# Tocaia
 
 > *ficar de tocaia: ficar escondido, esperando o alvo aparecer.*
 
 **Mini SIEM que roda no navegador.** Você solta um `auth.log` ou um `access.log`, e a Tocaia detecta os ataques, liga os pontos entre eles e mapeia cada passo no [MITRE ATT&CK](https://attack.mitre.org/). Sem servidor, sem upload e sem dependência nenhuma.
 
 [![testes](https://github.com/KevsCosta/tocaia/actions/workflows/testes.yml/badge.svg)](https://github.com/KevsCosta/tocaia/actions/workflows/testes.yml)
-[![demo](https://img.shields.io/badge/demo-kevscosta.github.io%2Ftocaia-2cc5d8?labelColor=05080c)](https://kevscosta.github.io/tocaia/?amostra)
-![zero dependências](https://img.shields.io/badge/depend%C3%AAncias-0-2cc5d8?labelColor=05080c)
+[![demo](https://img.shields.io/badge/demo-kevscosta.github.io%2Ftocaia-2cc5d8?labelColor=17181a)](https://kevscosta.github.io/tocaia/?amostra)
+![zero dependências](https://img.shields.io/badge/depend%C3%AAncias-0-2cc5d8?labelColor=17181a)
 
 <img src="docs/painel.png" alt="Painel da Tocaia analisando as amostras: 5.468 eventos, 18 alertas, 4 incidentes, linha do tempo colorida pela severidade, incidente INC-001 com a cadeia de táticas e ranking de origens por risco" width="100%">
 
@@ -68,6 +68,15 @@ Nenhuma dessas linhas, sozinha, diz "incidente". Quem diz é a correlação: os 
 
 <img src="docs/evidencia.png" alt="Alerta de XSS aberto mostrando as linhas de log originais com os payloads exibidos como texto" width="100%">
 
+## A interface
+
+- **Tela de entrada com abertura em ASCII:** a marca se monta caractere por caractere e o fundo ondula a partir dos cantos. O acesso é de demonstração (`analista` / `tocaia`), e a própria tela avisa: a Tocaia não tem servidor nem contas, então o login não protege nada, só abre a sessão da aba.
+- **Fundo vivo:** um campo de caracteres em canvas que fica mais rápido enquanto a análise roda e solta uma onda quando ela termina. Pausa com a aba escondida e para de vez com "reduzir movimento".
+- **Tema claro e escuro:** segue o sistema na primeira visita e lembra a escolha depois.
+- **Profundidade por camadas:** fundo, cartão, área interna e poço, cada um um tom acima do outro, em vez de tudo do mesmo preto separado só por borda.
+
+<img src="docs/login.png" alt="Tela de entrada da Tocaia: a marca em ASCII, com três barras e um olho turquesa na fresta do meio, sobre um campo de caracteres animado" width="100%">
+
 ## Formatos aceitos
 
 - **`auth.log` / `secure`:** syslog clássico (`Dec 10 03:14:07`) ou RFC 3339 (`2026-12-10T03:14:07.123-03:00`, padrão do rsyslog nas distros atuais). Lê `sshd`, `sudo` e `useradd`. O syslog clássico não tem ano, então a Tocaia assume o ano atual e volta um se a data cair no futuro.
@@ -94,6 +103,8 @@ src/rules.js     as 14 regras, janelas deslizantes, padrões
 src/engine.js    roda as regras, atribui, correlaciona, monta estatísticas
 src/mitre.js     recorte do ATT&CK usado pelas regras
 src/app.js       interface (DOM puro, sem framework)
+src/login.js     tela de entrada e abertura em ASCII
+src/campo.js     fundo vivo em canvas
 test/            parsers, limites de cada regra e o cenário completo das amostras
 tools/           gerador das amostras
 ```
@@ -113,4 +124,4 @@ tools/           gerador das amostras
 
 ---
 
-<sub>MITRE ATT&CK® é marca registrada da The MITRE Corporation. Fontes Chakra Petch e Share Tech Mono sob a SIL Open Font License.</sub>
+<sub>MITRE ATT&CK® é marca registrada da The MITRE Corporation. Fontes IBM Plex Sans e IBM Plex Mono sob a SIL Open Font License.</sub>
